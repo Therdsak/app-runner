@@ -20,7 +20,10 @@ target 'AppRunning' do
   use_react_native!(
     :path => config[:reactNativePath],
     # An absolute path to your application root.
-    :app_path => "#{Pod::Config.instance.installation_root}/.."
+    :app_path => "#{Pod::Config.instance.installation_root}/..",
+    :hermes_enabled => true,
+    :fabric_enabled => true, # This enables the new architecture
+    :flipper_configuration => flipper_configuration
   )
 
   post_install do |installer|
